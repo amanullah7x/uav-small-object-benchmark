@@ -1,0 +1,15 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+# data, weights, training runs (large; see README for how to get them)
+/datasets
+data/*.json
+weights/
+runs/
+*.pt
+*.onnx
+*.engine
+results/detections/
+logs/

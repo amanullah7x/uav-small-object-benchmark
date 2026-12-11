@@ -1,0 +1,6 @@
+# torch/torchvision with CUDA: pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+ultralytics==8.4.118
+sahi==0.14.2
+pycocotools
+matplotlib
+pandas
