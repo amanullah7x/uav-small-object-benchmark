@@ -9,6 +9,8 @@ Output: runs/train/yolov8n_visdrone/weights/best.pt
 import argparse
 import os
 
+import yaml
+
 from ultralytics import YOLO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +21,15 @@ ap.add_argument("--time", type=float, default=None, help="hours; Ultralytics the
 ap.add_argument("--workers", type=int, default=8)
 a = ap.parse_args()
 
+# configs/visdrone.yaml gives the dataset path relative to the repo; Ultralytics would resolve a relative path
+# against its own datasets folder, so write a copy with the absolute path into runs/
+cfg = yaml.safe_load(open(os.path.join(ROOT, "configs/visdrone.yaml")))
+cfg["path"] = os.path.join(ROOT, cfg["path"]) if not os.path.isabs(cfg["path"]) else cfg["path"]
+os.makedirs(os.path.join(ROOT, "runs"), exist_ok=True)
+data_yaml = os.path.join(ROOT, "runs/visdrone_resolved.yaml")
+yaml.safe_dump(cfg, open(data_yaml, "w"), sort_keys=False)
+
 YOLO("yolov8n.pt").train(
-    data=os.path.join(ROOT, "configs/visdrone.yaml"), imgsz=640, epochs=a.epochs, batch=a.batch, time=a.time, workers=a.workers,
+    data=data_yaml, imgsz=640, epochs=a.epochs, batch=a.batch, time=a.time, workers=a.workers,
     seed=0, deterministic=False, amp=True, cos_lr=False, close_mosaic=10,
     project=os.path.join(ROOT, "runs/train"), name="yolov8n_visdrone", exist_ok=True, plots=True)

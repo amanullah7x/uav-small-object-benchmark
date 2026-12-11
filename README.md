@@ -84,8 +84,8 @@ pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorc
 pip install -r requirements.txt
 
 # 1. VisDrone2019-DET train/val in YOLO format (images/ + labels/ + the original annotations/),
-#    e.g. via Ultralytics' VisDrone.yaml download, placed (or symlinked) at datasets/VisDrone.
-#    Then point configs/visdrone.yaml `path` at it.
+#    e.g. via Ultralytics' VisDrone.yaml download, placed (or symlinked) at datasets/VisDrone
+#    (the path configs/visdrone.yaml uses).
 # 2. COCO ground truth for val, with ignored regions as crowd boxes
 python tools/visdrone_to_coco.py --root datasets/VisDrone/VisDrone2019-DET-val --out data/visdrone_val_coco.json
 
